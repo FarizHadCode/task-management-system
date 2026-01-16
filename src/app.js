@@ -80,7 +80,31 @@ function setupAuthEventListeners() {
                 handleLogin();
             }
         });
+   // ... kode lama (loginBtn, registerBtn, dll) ...
+
+    // Username input (Enter key) - Ini yang terlihat di gambar kamu (baris 75-82)
+    const usernameInput = document.getElementById('usernameInput');
+    if (usernameInput) {
+        usernameInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                handleLogin();
+            }
+        });
     }
+
+    // 👇👇👇 TEMPEL KODE BARU DI SINI 👇👇👇
+    
+    // === UI IMPROVEMENTS Day 4 ===
+    document.addEventListener('click', (e) => {
+        if (e.target.matches('.btn') && !e.target.classList.contains('loading')) {
+            e.target.classList.add('loading');
+            setTimeout(() => {
+                e.target.classList.remove('loading');
+            }, 500);
+        }
+    });
+
+} // 👈 INI KURUNG TUTUP FUNGSINYA (Pastikan kode kamu ada di dalam kurung ini) }
     
     // Register form
     const registerForm = document.getElementById('registerForm');
