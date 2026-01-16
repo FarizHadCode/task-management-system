@@ -792,3 +792,50 @@ section h2 {
         margin: 1rem;
     }
 }
+/* ============================================
+   UI IMPROVEMENTS - Day 4
+   ============================================ */
+
+/* Animasi halus untuk kartu tugas */
+.task-item {
+    transition: all 0.3s ease;
+}
+
+/* Efek melayang saat mouse di atas kartu */
+.task-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+
+/* Animasi tombol */
+.btn {
+    transition: all 0.2s ease;
+    font-weight: 500;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* Loading state (titik-titik bergerak) */
+.btn.loading {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.btn.loading::after {
+    content: "...";
+    animation: dots 1.5s steps(4, end) infinite;
+}
+
+@keyframes dots {
+    0%, 20% { content: "."; }
+    40% { content: ".."; }
+    60%, 100% { content: "..."; }
+}
+
+/* Scroll halus */
+html {
+    scroll-behavior: smooth;
+}
